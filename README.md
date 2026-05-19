@@ -2,7 +2,7 @@
 
 > 2026年全国大学生OS内核实现赛（初赛）备战资料汇总
 >
-> 队伍：洗剪叉 | 基座：StarryOS (ArceOS) | 语言：Rust
+> 队伍：洗剪吹 | 基座：StarryOS (ArceOS) | 语言：Rust
 
 ---
 
