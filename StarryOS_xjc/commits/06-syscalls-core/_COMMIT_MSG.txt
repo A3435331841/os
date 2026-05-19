@@ -1,0 +1,10 @@
+feat: 实现核心系统调用分发
+
+实现 Linux 系统调用分发框架及核心系统调用。
+- 系统调用入口与参数提取
+- 进程管理: clone, fork, execve, exit, wait4
+- 内存管理: mmap, munmap, brk, mprotect
+- 文件操作: read, write, open, close, stat
+- 时间操作: gettimeofday, clock_gettime, nanosleep
+- 同步原语: futex, membarrier
+- 共计约 140 个系统调用

@@ -1,0 +1,43 @@
+[workspace]
+resolver = "3"
+members = ["kernel"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+description = "XJC-OS: A monolithic kernel based on ArceOS framework"
+authors = ["Team XJC (洗剪吹)"]
+license = "GPL-3.0-or-later OR Apache-2.0 OR MulanPSL-2.0"
+
+[workspace.dependencies]
+axfeat = "0.3.0-preview.2"
+
+axalloc = "0.3.0-preview.2"
+axconfig = "0.3.0-preview.2"
+axhal = "0.3.0-preview.2"
+axlog = "0.3.0-preview.2"
+axmm = "0.3.0-preview.2"
+axruntime = "0.3.0-preview.2"
+axsync = "0.3.0-preview.2"
+axtask = "0.3.0-preview.2"
+
+xjc-kernel = { path = "kernel", version = "=0.1.0" }
+
+[package]
+name = "xjc-os"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+default = []
+
+[dependencies]
+axfeat.workspace = true
+xjc-kernel.workspace = true
+
+[[bin]]
+name = "xjc-os"
+path = "src/main.rs"

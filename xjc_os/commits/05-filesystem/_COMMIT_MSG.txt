@@ -1,0 +1,9 @@
+feat: 实现 VFS 与伪文件系统
+
+实现文件描述符管理和完整的伪文件系统层。
+- FD 表管理与 FileLike 多态抽象
+- 管道实现（64KB 环形缓冲区）
+- Epoll I/O 多路复用
+- devfs: /dev/null, /dev/zero, /dev/tty, /dev/console, PTY
+- procfs: /proc/self, /proc/[pid]/stat
+- tmpfs: /tmp, /dev/shm 内存文件系统

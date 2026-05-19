@@ -1,0 +1,11 @@
+/target
+/.cargo
+/kernel-rv
+/kernel-la
+/rootfs.img
+/sdcard-*.img
+*.bin
+*.elf
+.vscode/
+.idea/
+commits/

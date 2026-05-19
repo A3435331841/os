@@ -1,0 +1,6 @@
+build: 搭建双架构构建系统
+
+添加基于 Make 的构建系统，支持 RISC-V 64 和 LoongArch 64 双架构编译。
+- 平台配置解析与 feature 管理
+- QEMU 启动参数配置
+- 构建工具依赖检测

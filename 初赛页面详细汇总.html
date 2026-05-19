@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年OS内核实现赛初赛页面详细汇总</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #fffdf8;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #ddd6c8;
+      --accent: #9a3412;
+      --accent-soft: #fff1e8;
+      --code: #f3efe6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: linear-gradient(180deg, #f3efe6 0%, #f7f5ef 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 40px 44px;
+      box-shadow: 0 18px 40px rgba(60, 41, 21, 0.08);
+    }
+    h1, h2, h3 { color: #111827; }
+    h1 { margin-top: 0; font-size: 32px; line-height: 1.25; }
+    h2 { margin-top: 32px; padding-bottom: 8px; border-bottom: 2px solid var(--line); font-size: 24px; }
+    h3 { margin-top: 24px; font-size: 18px; }
+    p, li { font-size: 15px; }
+    .lead { background: var(--accent-soft); border: 1px solid #f2c6ad; border-radius: 12px; padding: 16px 18px; color: #7c2d12; margin: 16px 0 24px; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 20px 0 28px; }
+    .card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fffefa; }
+    .card strong { display: block; color: var(--accent); margin-bottom: 6px; }
+    code { background: var(--code); padding: 2px 6px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.95em; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; font-size: 14px; }
+    th { background: #f7eadf; color: #7c2d12; }
+    ul { padding-left: 22px; }
+    .codeblock { background: #1f2937; color: #f9fafb; border-radius: 12px; padding: 16px; overflow: auto; font-family: Consolas, monospace; font-size: 13px; line-height: 1.55; }
+    .note { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>2026年OS内核实现赛（全国赛）初赛页面详细汇总</h1>
+    <div class="lead">本页基于用户已登录后的比赛平台页面与公开参考仓库整理，重点覆盖：比赛赛程、评分逻辑、GitLab 提交要求、Makefile 与产物要求、QEMU 运行要求、测试点执行规范，以及往年高参考价值作品的优缺点提炼。</div>
+
+    <h2>0. 交付自检结论</h2>
+    <p>重新检查后，我认为前一版方向基本符合预期，但完整度还不够。它已经覆盖初赛核心规则和优秀作品优缺点，但 HTML 版压缩太多，参考作品缺少来源链接、横向判断表和能直接落到你们提交材料里的目录模板。本版补上这些缺口。</p>
+    <ul>
+      <li>已满足：初赛页面规则、提交方式、构建产物、QEMU/测试约束、评分重点、往年作品优缺点。</li>
+      <li>已补强：参考来源、本地路径、横向对比、三人队设计文档模板、初赛材料清单。</li>
+      <li>仍可增强：继续拆解往年 PDF/DOCX 的具体写法，或检查你们自己的 GitLab 仓库是否达标。</li>
+    </ul>
+
+    <div class="meta">
+      <div class="card"><strong>当前比赛</strong>2026年全国大学生计算机系统能力大赛 - 操作系统设计赛(全国) - OS内核实现赛道</div>
+      <div class="card"><strong>当前昵称</strong>洗剪吹</div>
+      <div class="card"><strong>当前阶段</strong>2026年操作系统设计赛(全国赛) 内核实现-初赛</div>
+      <div class="card"><strong>参赛队伍数</strong>166</div>
+    </div>
+
+    <h2>1. 当前已确认的登录后信息</h2>
+    <ul>
+      <li>比赛链接：<code>https://course.educg.net//pages/contest/contest.jsp?contestID=Z7zWWwTfti0</code></li>
+      <li>已确认存在的功能入口：<code>介绍</code>、<code>赛题</code>、<code>排行榜</code></li>
+      <li>已确认存在的具体任务入口：<code>2026年OS内核实现赛-全国赛初赛</code></li>
+      <li>已进入真实题目/提交页，确认当前任务采用 <code>GITLAB</code> 方式提交。</li>
+    </ul>
+
+    <h2>2. 关键时间</h2>
+    <ul>
+      <li>报名开始：<code>2026-03-18</code></li>
+      <li>报名截止：<code>2026-05-28</code></li>
+      <li>初赛作品提交截止：<code>2026-06-30</code></li>
+      <li>初赛评审：<code>2026-07-01 ~ 2026-07-11</code></li>
+      <li>决赛入围公布：<code>2026-07-12</code></li>
+      <li>决赛阶段性提交截止：<code>2026-08-12</code></li>
+      <li>现场赛与答辩：<code>2026-08-19 ~ 2026-08-20</code></li>
+      <li>颁奖典礼：<code>2026-08-21</code></li>
+    </ul>
+
+    <h2>3. 初赛评分逻辑</h2>
+    <ul>
+      <li>初赛测例通过率：<code>50%</code></li>
+      <li>RISC-V64：<code>25%</code></li>
+      <li>LoongArch64：<code>25%</code></li>
+      <li>文档、PPT、演示视频、不少于 8 次提交过程记录：<code>50%</code></li>
+    </ul>
+
+    <h2>4. 题目页确认到的提交方式</h2>
+    <ul>
+      <li>允许使用 <code>C/C++</code> 或 <code>Rust</code> 开发。</li>
+      <li>使用平台内置 <code>GitLab</code> 提交。</li>
+      <li>评测提交时只提交仓库地址链接。</li>
+      <li>链接后不要追加多余字符。</li>
+      <li>推拉代码使用 <code>HTTPS</code>，不支持 <code>SSH</code>。</li>
+    </ul>
+
+    <h2>5. 构建与评测要求</h2>
+    <ul>
+      <li>项目根目录必须包含 <code>Makefile</code></li>
+      <li>评测时自动执行 <code>make all</code></li>
+      <li>必须生成两个 ELF 内核文件：<code>kernel-rv</code> 与 <code>kernel-la</code></li>
+      <li>可按需生成 <code>disk.img</code> / <code>disk-la.img</code> 等辅助镜像</li>
+      <li>评测使用 <code>QEMU 9.2.1</code></li>
+      <li>测试点需串行执行，结束后系统应主动关机</li>
+      <li>隐藏目录会被过滤，Rust 项目需注意 <code>.cargo</code></li>
+    </ul>
+
+    <h2>6. 高风险问题</h2>
+    <ul>
+      <li>评测时在线下载依赖，容易超时。</li>
+      <li>测试结束后不关机，容易被判定评测时间过长。</li>
+      <li>代码 Bug 导致运行过慢，也会造成超时。</li>
+      <li>逆向评测机视为作弊。</li>
+    </ul>
+
+    <h2>7. 三人队立即执行建议</h2>
+    <ul>
+      <li>确认 GitLab 队伍仓库、成员、HTTPS 工作流都已就绪。</li>
+      <li>确认 <code>make all</code> 能稳定生成 <code>kernel-rv</code> 与 <code>kernel-la</code>。</li>
+      <li>确认全部依赖可离线构建。</li>
+      <li>确认系统能自动扫描测试镜像并串行执行测试点。</li>
+      <li>从现在开始规划不少于 8 次、带说明的真实提交记录。</li>
+    </ul>
+
+    <h2>8. 往年优秀作品优缺点提炼</h2>
+    <p>下面这部分不是泛泛列仓库，而是从三人队备赛视角，提炼“哪些最值得学、学什么、哪些不适合直接照搬”。</p>
+
+    <h3>已检查的参考来源</h3>
+    <table>
+      <tr><th>作品/仓库</th><th>在线来源</th><th>本地参考路径</th><th>主要参考价值</th></tr>
+      <tr><td>OS2024-ChCore-106</td><td><code>https://gitlab.eduxiji.net/educg-group-26010-2376550/T202410248992613-106.git</code></td><td><code>_contest_refs/OS2024-ChCore-106</code></td><td>系统级设计文档、模块化 docs、答辩叙事</td></tr>
+      <tr><td>OS2024-DPS-1685</td><td><code>https://gitlab.eduxiji.net/educg-group-28668-2608132/T202419359994728-1685.git</code></td><td><code>_contest_refs/OS2024-DPS-1685</code></td><td>过程记录、doc 目录、截图留痕</td></tr>
+      <tr><td>OS2024-exclam-2548</td><td><code>https://gitlab.eduxiji.net/educg-group-28668-2608132/T202419359994461-2548.git</code></td><td><code>_contest_refs/OS2024-exclam-2548</code></td><td>阶段 PDF、README 索引、材料打包</td></tr>
+      <tr><td>OS2024-F2DFS-2870</td><td><code>https://gitlab.eduxiji.net/educg-group-28668-2608132/T202410384994660-2870.git</code></td><td><code>_contest_refs/OS2024-F2DFS-2870</code></td><td>设计文档、实验文档、测试数据表</td></tr>
+      <tr><td>OS2025-追击OS-2454</td><td><code>https://gitlab.eduxiji.net/educg-group-39358-3035746/T202510336997782-2454.git</code></td><td><code>_contest_refs/OS2025-追击OS-2454</code></td><td>基础内核结构说明、Rust/rCore 风格表达</td></tr>
+      <tr><td>OS2025-35034-2608</td><td><code>https://gitlab.eduxiji.net/educg-group-39358-3035746/T202510246998015-2608.git</code></td><td><code>_contest_refs/OS2025-35034-2608</code></td><td>xv6 增强路线、功能卖点组织</td></tr>
+    </table>
+
+    <h3>OS2024-ChCore-106</h3>
+    <ul>
+      <li>优点：<strong>文档体系最强</strong>，有完整 <code>docs/</code>，按启动、IPC、内存、调度、文件系统、评测拆专题；README 叙事完整，挑战与解决方法写得像正式设计报告。</li>
+      <li>缺点：工程复杂度高，微内核路线对当前三人队实现门槛较高，不适合整体照搬。</li>
+      <li>最值得学：<strong>文档结构</strong>、<strong>挑战→解决方法写法</strong>、<strong>评测支持单独成章</strong>。</li>
+    </ul>
+
+    <h3>OS2024-DPS-1685</h3>
+    <ul>
+      <li>优点：存在 <code>doc/</code>、TODO、过程图片，过程性和留痕感很强，适合学比赛期间如何持续积累材料。</li>
+      <li>缺点：技术叙事未必像 ChCore 那样系统，文档可能更偏碎片化记录。</li>
+      <li>最值得学：<strong>doc 目录组织</strong>、<strong>过程记录</strong>、<strong>截图和说明结合</strong>。</li>
+    </ul>
+
+    <h3>OS2024-exclam-2548</h3>
+    <ul>
+      <li>优点：有 <code>Guidelines/Ex1.pdf</code>、<code>Ex2.pdf</code>、<code>Ex3.pdf</code>，材料交付感很强，README 也能把代码分支和材料位置说明白。</li>
+      <li>缺点：更偏实验/阶段成果组织，不一定适合直接映射到完整比赛工程的长期结构。</li>
+      <li>最值得学：<strong>阶段材料怎么打包</strong>、<strong>README 作为总索引</strong>、<strong>成果与代码分支对应</strong>。</li>
+    </ul>
+
+    <h3>OS2025-追击OS-2454（PersuitOS）</h3>
+    <ul>
+      <li>优点：目录结构、模块职责、环境准备写得清楚，适合刚搭框架时理解系统骨架怎么讲。</li>
+      <li>缺点：更偏教学内核说明书，文档深度主要集中在 README，缺少更系统的 docs 体系；高阶优化竞争力未必突出。</li>
+      <li>最值得学：<strong>基础系统说明</strong>、<strong>目录职责表达</strong>、<strong>入门型 README 写法</strong>。</li>
+    </ul>
+
+    <h3>OS2025-35034-2608（xv6 扩展型）</h3>
+    <ul>
+      <li>优点：比赛导向很强，功能点直指调度、页表、锁竞争、文件系统增强，技术卖点清晰，比较适合宏内核增强路线队伍。</li>
+      <li>缺点：材料目前偏 README 型，缺少像 ChCore 那样成体系的 docs 集合；如果只抄功能点，不补过程和材料，最终呈现仍可能薄弱。</li>
+      <li>最值得学：<strong>比赛功能路线怎么选</strong>、<strong>如何把 lab 成果串成比赛卖点</strong>。</li>
+    </ul>
+
+    <h3>OS2024-F2DFS-2870</h3>
+    <ul>
+      <li>优点：包含 <code>F2DFS设计与分析文档.docx</code>、<code>F2DFS实验文档.docx</code> 和 <code>测试数据.xlsx</code>，材料成品感强，适合学习正式提交材料怎么成套呈现。</li>
+      <li>缺点：技术方向偏文件系统专题/模块实验，不完全适配内核实现赛初赛；本地 README 读取存在编码显示异常。</li>
+      <li>最值得学：<strong>设计文档 + 实验文档 + 测试数据表</strong> 的组合，而不是照搬技术路线。</li>
+    </ul>
+
+    <h2>9. 优秀作品横向对比</h2>
+    <table>
+      <tr><th>参考对象</th><th>最值得学</th><th>最不该照搬</th><th>优先级</th></tr>
+      <tr><td>OS2024-ChCore-106</td><td>docs 体系、架构叙事、挑战与解决方案写法</td><td>微内核完整工程规模</td><td>最高</td></tr>
+      <tr><td>OS2025-35034-2608</td><td>xv6 增强路线、调度/页表/锁/文件系统卖点</td><td>只做 lab 式功能堆叠</td><td>很高</td></tr>
+      <tr><td>OS2024-DPS-1685</td><td>doc 目录、过程记录、截图留痕</td><td>零散材料不整理成总报告</td><td>高</td></tr>
+      <tr><td>OS2024-exclam-2548</td><td>阶段 PDF、README 总索引</td><td>完全按 Ex1/Ex2/Ex3 分散组织</td><td>中高</td></tr>
+      <tr><td>OS2025-追击OS-2454</td><td>基础系统说明、目录职责、入门 README</td><td>停留在基础教学内核深度</td><td>中</td></tr>
+      <tr><td>OS2024-F2DFS-2870</td><td>设计文档、实验文档、测试数据表</td><td>文件系统专题技术路线</td><td>中高</td></tr>
+    </table>
+
+    <h2>10. 综合建议</h2>
+    <ul>
+      <li>从 <code>OS2024-ChCore-106</code> 学文档体系和论证方式。</li>
+      <li>从 <code>OS2025-35034-2608</code> 学比赛导向的功能路线。</li>
+      <li>从 <code>OS2024-DPS-1685</code> 学过程记录与 <code>doc/</code> 管理。</li>
+      <li>从 <code>OS2024-exclam-2548</code> 学阶段性 PDF 材料打包。</li>
+      <li>从 <code>OS2025-追击OS-2454</code> 学基础结构说明和入门型 README 写法。</li>
+      <li>从 <code>OS2024-F2DFS-2870</code> 学正式设计文档、实验文档、测试数据表的成套呈现。</li>
+    </ul>
+
+    <p class="note">对当前三人队来说，最稳的路线是：技术上参考 xv6/rCore 类增强项目，文档上参考 ChCore 类 docs 化组织，过程上保留 doc 目录和阶段材料。</p>
+
+    <h2>11. 建议采用的材料目录模板</h2>
+    <pre class="codeblock">.
+├── README.md
+├── Makefile
+├── docs/
+│   ├── 00-阅读入口.md
+│   ├── 01-系统总体设计.md
+│   ├── 02-启动与架构适配.md
+│   ├── 03-进程与调度.md
+│   ├── 04-内存管理.md
+│   ├── 05-文件系统与测试镜像.md
+│   ├── 06-系统调用与用户程序支持.md
+│   ├── 07-RISC-V与LoongArch差异处理.md
+│   ├── 08-评测适配与测试结果.md
+│   ├── 09-开发过程记录.md
+│   ├── 10-AI工具使用说明.md
+│   └── assets/
+├── reports/
+│   ├── 初赛设计文档.pdf
+│   ├── 初赛进展汇报.pptx
+│   └── 测试结果汇总.xlsx
+└── videos/
+    └── 演示视频说明.md</pre>
+
+    <h2>12. 初赛提交材料清单</h2>
+    <ul>
+      <li>GitLab 仓库链接：根目录有 <code>Makefile</code>，<code>make all</code> 可生成 <code>kernel-rv</code> 和 <code>kernel-la</code>。</li>
+      <li>设计文档：解释架构、关键模块、双架构支持和评测适配。</li>
+      <li>进展汇报 PPT：重点讲目标、已完成、难点、测试结果、后续计划。</li>
+      <li>演示视频：展示构建、启动、测试点运行、输出格式、结束关机。</li>
+      <li>提交记录：不少于 8 次，每次有清晰说明，间隔尽量自然。</li>
+      <li>AI 使用说明：列出工具、用途、参与环节和人工校验方式。</li>
+      <li>测试结果汇总：用表格记录测试点、架构、状态、日志链接、负责人。</li>
+    </ul>
+
+    <h2>13. 当前交付是否达标</h2>
+    <p>我的判断是：现在这一版基本符合“整理初赛页面并提炼优秀作品优缺点”的预期，也能指导你们三人队准备材料；但如果目标是变成你们队专属的初赛作战文档，还应该继续检查你们自己的 GitLab 仓库，并基于你们实际技术路线生成一份设计文档草稿。</p>
+  </div>
+</body>
+</html>

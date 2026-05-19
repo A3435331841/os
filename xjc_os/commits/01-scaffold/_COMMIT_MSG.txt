@@ -1,0 +1,7 @@
+init: 基于 ArceOS 框架初始化项目
+
+从 ArceOS 组件化框架模板创建项目。
+- 引入 ArceOS v0.3.0-preview.2 全套组件依赖
+- 配置 Rust nightly-2026-02-25 工具链与多架构 target
+- 移植 ArceOS 构建系统（make/），支持 RISC-V 64 / LoongArch 64
+- 创建最小可启动入口，验证 ArceOS runtime 正常工作

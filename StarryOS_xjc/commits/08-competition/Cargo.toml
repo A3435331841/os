@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = ["kernel"]
+exclude = ["arceos"]
+
+[workspace.package]
+version = "0.2.0-preview.2"
+edition = "2024"
+description = "XJC-OS: A Linux-compatible monolithic kernel based on ArceOS framework"
+license = "GPL-3.0-or-later OR Apache-2.0 OR MulanPSL-2.0"
+
+authors = [
+    "Team XJC (洗剪吹)",
+]
+
+[workspace.dependencies]
+axfeat = { version = "0.3.0-preview.2" }
+
+axalloc = { version = "0.3.0-preview.2" }
+axconfig = { version = "0.3.0-preview.2" }
+axdisplay = { version = "0.3.0-preview.2" }
+axdriver = { version = "0.3.0-preview.2" }
+axfs = { version = "0.3.0-preview.2", package = "axfs-ng" }
+axhal = { version = "0.3.0-preview.2" }
+axinput = { version = "0.3.0-preview.2" }
+axlog = { version = "0.3.0-preview.2" }
+axmm = { version = "0.3.0-preview.2" }
+axnet = { version = "0.3.0-preview.2", package = "axnet-ng" }
+axruntime = { version = "0.3.0-preview.2" }
+axsync = { version = "0.3.0-preview.2" }
+axtask = { version = "0.3.0-preview.2" }
+
+xjc-kernel = { path = "kernel", version = "=0.2.0-preview.2" }
+
+[package]
+name = "xjc-os"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+default = []
+qemu = [
+    "axfeat/defplat",
+    "axfeat/bus-pci",
+    "axfeat/fs-ng-times",
+    "xjc-kernel/dev-log",
+]
+
+[[bin]]
+name = "xjc-os"
+path = "src/main.rs"
+
+[dependencies]
+axfeat.workspace = true
+xjc-kernel.workspace = true
+
+[package.metadata.vendor-filter]
+platforms = ["riscv64gc-unknown-none-elf", "loongarch64-unknown-none-softfloat"]
+all-features = true

@@ -1,0 +1,36 @@
+[package]
+name = "xjc-kernel"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+dev-log = []
+
+[dependencies]
+axfeat = { workspace = true, features = [
+    "fp-simd",
+    "irq",
+    "uspace",
+
+    "page-alloc-4g",
+    "alloc-slab",
+
+    "multitask",
+    "task-ext",
+    "sched-rr",
+
+    "rtc",
+] }
+
+axconfig.workspace = true
+axhal.workspace = true
+axlog.workspace = true
+axruntime.workspace = true
+axsync.workspace = true
+
+axerrno = "0.2"
+memory_addr = "0.4"
+starry-process = "0.2"

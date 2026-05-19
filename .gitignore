@@ -1,0 +1,26 @@
+# Build artifacts
+target/
+*.bin
+*.elf
+*.elf.bak
+*.img
+*.o
+*.d
+
+# Rust
+.cargo/
+
+# Vendor (too large, regeneratable)
+vendor/
+
+# Kernel binaries
+kernel-rv
+kernel-la
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

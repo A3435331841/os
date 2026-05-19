@@ -1,0 +1,7 @@
+feat: 竞赛环境适配与双架构构建
+
+适配 OS 内核竞赛评测环境。
+- Makefile: make all 生成 kernel-rv (RISC-V) 和 kernel-la (LoongArch)
+- init.sh: 自动化测试脚本，运行全部测试组后关机
+- 离线构建: _cargo 配置恢复，vendor 依赖管理
+- 预编译工具: cargo-axplat, axconfig-gen
